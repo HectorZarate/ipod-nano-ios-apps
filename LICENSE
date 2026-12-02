@@ -21,5 +21,6 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-Third-party code and game data downloaded at build time, and a few files marked in each app's
+nanoboy/ is GPL-2.0 instead (see nanoboy/COPYING). Third-party code and game data downloaded
+at build time, and a few files marked in each app's
 README (such as patches to GPL code), have their own licenses.
