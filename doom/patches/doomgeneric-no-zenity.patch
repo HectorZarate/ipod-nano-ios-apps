@@ -1,0 +1,27 @@
+Patch to doomgeneric (https://github.com/ozkl/doomgeneric, GPL-2.0-or-later), applied by
+build.sh at build time. Like the code it changes, this patch is under the GPL, version 2 or
+later. It removes the Linux zenity error box from I_Error, which calls system(); errors go to
+stderr instead.
+
+diff --git doomgeneric/i_system.c doomgeneric/i_system.c
+index 53ab2c9..5b22f82 100644
+--- doomgeneric/i_system.c
++++ doomgeneric/i_system.c
+@@ -264,7 +264,7 @@ void I_Quit (void)
+ #endif
+ }
+ 
+-#if !defined(_WIN32) && !defined(__MACOSX__) && !defined(__DJGPP__)
++#if !defined(_WIN32) && !defined(__MACOSX__) && !defined(__DJGPP__) && !defined(N31_IOS)
+ #define ZENITY_BINARY "/usr/bin/zenity"
+ 
+ // returns non-zero if zenity is available
+@@ -454,7 +454,7 @@ void I_Error (char *error, ...)
+         exit(-1);
+     }
+ 
+-#else
++#elif !defined(N31_IOS)
+     {
+         ZenityErrorBox(msgbuf);
+     }
