@@ -1,5 +1,6 @@
 app/Icon.png is cropped and scaled from the title screen of Freedoom 0.13.0
-(https://freedoom.github.io), which is distributed under the license below.
+(https://freedoom.github.io), with rounded corners and a gloss added. Freedoom
+is distributed under the license below.
 
 Copyright © 2001-2024
 Contributors to the Freedoom project.  All rights reserved.

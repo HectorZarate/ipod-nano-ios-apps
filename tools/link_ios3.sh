@@ -1,15 +1,17 @@
 # shellcheck shell=bash
-# Shared link step for plain-C iPhone OS 3.1 (armv6) apps built without the
+# Shared link step for plain-C iPhone OS 3.1 apps built without the
 # iOS SDK's libraries. Source this file, then call:
 #   ios3_link <work dir> <output executable> <object files...>
 # It links against generated stub dylibs that only carry the symbol names the
 # objects import; the real libraries on the device are used at run time.
-# Needs $REPO (the iOSOniPodNano checkout).
+# Needs $REPO (the iOSOniPodNano checkout). IOS3_ARCH: armv6 (default) or armv7;
+# the stubs match it, and the system's own armv6 libraries are used either way.
 
 ios3_link() {
     local out="$1" exe="$2"
     shift 2
     local objs=("$@")
+    : "${IOS3_ARCH:=armv6}"
     local stubs="$out/stubs" ld="$REPO/n31/tools/ld_wrapper.sh"
     mkdir -p "$stubs"
 
@@ -36,7 +38,7 @@ ios3_link() {
                 esac
             done
         } > "$stubs/$name.s"
-        clang -target armv6-apple-ios3.1 -isysroot "$(xcrun --show-sdk-path)" -Wno-incompatible-sysroot \
+        clang -target "$IOS3_ARCH-apple-ios3.1" -isysroot "$(xcrun --show-sdk-path)" -Wno-incompatible-sysroot \
             -c "$stubs/$name.s" -o "$stubs/$name.o"
         local extra=()
         if [ "$name" = libSystem.B.dylib ]; then
@@ -46,7 +48,7 @@ ios3_link() {
         else
             extra=("$stubs/libSystem.B.dylib")
         fi
-        "$ld" -arch armv6 -dylib -iphoneos_version_min 3.1 -install_name "$id" \
+        "$ld" -arch "$IOS3_ARCH" -dylib -iphoneos_version_min 3.1 -install_name "$id" \
             "$stubs/$name.o" ${extra[@]+"${extra[@]}"} -o "$stubs/$name"
         if [ "$id" != "$install" ]; then
             install_name_tool -id "$install" "$stubs/$name"
@@ -70,7 +72,7 @@ ios3_link() {
         $(grep -E "$cg_re" "$out/imports.txt")
     make_stub UIKit /System/Library/Frameworks/UIKit.framework/UIKit _UIApplicationMain
 
-    "$ld" -arch armv6 -iphoneos_version_min 3.1 -e __start "${objs[@]}" \
+    "$ld" -arch "$IOS3_ARCH" -iphoneos_version_min 3.1 -e __start "${objs[@]}" \
         "$stubs/libSystem.B.dylib" "$stubs/libgcc_s.1.dylib" "$stubs/libobjc.A.dylib" \
         "$stubs/CoreGraphics" "$stubs/UIKit" \
         -o "$exe"

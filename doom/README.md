@@ -75,7 +75,7 @@ hardware), so moving and firing at once is not possible yet.
 - [`tools/link_ios3.sh`](../tools/link_ios3.sh): generates link stubs for exactly the symbols the objects import
   (libSystem, libgcc_s, libobjc, CoreGraphics, UIKit; `n31/sdk` only has iOS 4 stubs), then
   links with entry point `__start` (no `crt1.o`). Shared by the apps in this repository.
-- `install_emu.sh`: mounts the raw HFS+ image, runs `tools/check_imports.py` against **that
+- `install_emu.sh` (through the shared [`tools/install_app.sh`](../tools/install_app.sh)): mounts the raw HFS+ image, runs `tools/check_imports.py` against **that
   image's** `dyld_shared_cache_armv6`, copies the app, edits the home screen layout, adds it
   to `com.apple.mobile.installation.plist`, resets the LaunchServices and icon caches like
   iOSOniPodNano's nanochat does, then runs `hfs_fix_owners.py` and `fsck_hfs` like `build_ios3_rootfs.py`.
@@ -103,8 +103,8 @@ files, Freedoom's credits and a `SOURCE.txt` pointing to the exact sources are c
 `Doom.app`, which as a whole is a GPL program because it links doomgeneric.
 
 - `patches/doomgeneric-no-zenity.patch` changes doomgeneric and is GPL-2.0-or-later like it.
-- `app/Icon.png` is cropped from Freedoom's title screen; its license is in
-  `app/ICON-LICENSE.txt`.
+- `app/Icon.png` is cropped from Freedoom's title screen, with iPhone OS 3-style rounded
+  corners and gloss; its license is in `app/ICON-LICENSE.txt`.
 
 DOOM is a trademark of id Software. This app is not affiliated with id Software and uses
 only Freedoom's free game data; nothing from id Software's commercial WADs is used.

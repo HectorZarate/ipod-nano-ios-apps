@@ -32,6 +32,8 @@
 	<true/>
 	<key>MinimumOSVersion</key>
 	<string>3.1</string>
+	<key>UIPrerenderedIcon</key>
+	<true/>
 	<key>UIStatusBarHidden</key>
 	<true/>
 </dict>
