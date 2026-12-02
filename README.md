@@ -9,6 +9,10 @@ SDK, and they target iPhone OS 3.1.3.
 |---|---|---|
 | [Doom](doom) | [doomgeneric](https://github.com/ozkl/doomgeneric) with the free [Freedoom](https://freedoom.github.io) game data and touch controls | Tested in NanoEmu; an earlier version ran on a real iPod ([video](https://computationalsubstrate.com/posts/doom-running-on-ipod-nano-7th-gen-running-ios-3/index.html)) |
 
+[![Doom running on a real iPod nano 7th generation](doom/docs/hardware.jpg)](https://computationalsubstrate.com/posts/doom-running-on-ipod-nano-7th-gen-running-ios-3/index.html)
+
+▶️ **[Watch Doom running on a real iPod nano](https://computationalsubstrate.com/posts/doom-running-on-ipod-nano-7th-gen-running-ios-3/index.html)**
+
 This is an independent project, not part of iOSOniPodNano and not affiliated with Apple.
 
 ## Setup

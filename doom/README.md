@@ -18,6 +18,15 @@ iOSOniPodNano's README recommends for speed.
 > ([video](https://computationalsubstrate.com/posts/doom-running-on-ipod-nano-7th-gen-running-ios-3/index.html)).
 > Sound is not implemented.
 
+## On a real iPod nano
+
+[![Doom on a real iPod nano 7th generation: the iPhone OS 3 home screen with the Doom icon, the Freedoom title screen with the touch controls, and gameplay](docs/hardware.jpg)](https://computationalsubstrate.com/posts/doom-running-on-ipod-nano-7th-gen-running-ios-3/index.html)
+
+▶️ **[Watch the video](https://computationalsubstrate.com/posts/doom-running-on-ipod-nano-7th-gen-running-ios-3/index.html)** of an earlier version of this app on a 2012 iPod nano 7th
+generation running iPhone OS 3.1.3: launching it from the home screen, the title screen and
+menu, then moving, turning and firing by touch. That iPod ran an older iOSOniPodNano revision
+with a locally modified, read-only kernel, not stock iOSOniPodNano.
+
 ## Running it in NanoEmu
 
 Prerequisites: an [iOSOniPodNano](https://github.com/nfzerox/iOSOniPodNano) checkout next to
